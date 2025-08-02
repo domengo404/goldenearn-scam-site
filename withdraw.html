@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سحب الأرباح - GoldenEarn | اسحب أرباحك بسهولة</title>
+    <meta name="description" content="اسحب أرباحك من GoldenEarn بسهولة وأمان. طرق سحب متعددة ومدفوعات سريعة خلال 24 ساعة.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">GoldenEarn</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="deposit.html">إيداع</a></li>
+                    <li><a href="withdraw.html" style="color: #10B981; font-weight: bold;">سحب</a></li>
+                    <li><a href="support.html">الدعم</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <span style="color: #1E3A8A; font-weight: bold;">مرحباً، أحمد محمد</span>
+                <a href="index.html" class="btn btn-secondary">تسجيل خروج</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Withdraw Section -->
+    <section class="dashboard">
+        <div class="dashboard-container">
+            <!-- Account Status Banner -->
+            <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; color: #92400e; padding: 2rem; border-radius: 15px; text-align: center; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">⚠️ تفعيل الحساب مطلوب</h1>
+                <p style="font-size: 1.3rem; margin-bottom: 1rem;">لضمان أمان معاملاتك، يجب تفعيل حسابك قبل السحب</p>
+                <div style="background: rgba(146, 64, 14, 0.1); padding: 1rem; border-radius: 10px; margin-top: 1.5rem;">
+                    <div style="font-size: 1.1rem; font-weight: bold; margin-bottom: 0.5rem;">📋 متطلبات التفعيل:</div>
+                    <div style="font-size: 1rem;">إيداع تفعيل بقيمة 100 دولار (قابل للاسترداد بالكامل)</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Withdraw Form -->
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #1E3A8A; margin-bottom: 1.5rem;">💸 سحب الأرباح</h2>
+                    
+                    <!-- Current Balance -->
+                    <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 1.5rem; border-radius: 10px; text-align: center; margin-bottom: 1.5rem;">
+                        <div style="font-size: 1rem; opacity: 0.9; margin-bottom: 0.5rem;">رصيدك المتاح للسحب</div>
+                        <div style="font-size: 2.5rem; font-weight: bold;">$1,247.85</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">🔒 مجمد حتى تفعيل الحساب</div>
+                    </div>
+
+                    <!-- Account Status -->
+                    <div style="background: #fef3c7; border: 1px solid #f59e0b; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span style="font-size: 1.2rem;">⚠️</span>
+                            <span style="font-weight: bold; color: #92400e;">حالة الحساب: غير مفعل</span>
+                        </div>
+                        <div style="color: #92400e; font-size: 0.9rem; line-height: 1.5;">
+                            لحماية أموالك وضمان أمان المعاملات، يتطلب النظام تفعيل الحساب قبل السحب الأول. 
+                            هذا إجراء أمني معياري في جميع المنصات المالية المرخصة.
+                        </div>
+                    </div>
+
+                    <form id="withdrawForm">
+                        <div class="form-group">
+                            <label for="withdrawAmount">مبلغ السحب (دولار أمريكي) *</label>
+                            <input type="number" id="withdrawAmount" name="withdrawAmount" required placeholder="أدخل المبلغ" min="10" max="1247.85" step="0.01">
+                            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem;">الحد الأدنى: 10 دولار | الحد الأقصى: 1,247.85 دولار</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>طريقة السحب *</label>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                                    <input type="radio" name="withdrawMethod" value="paypal" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #0070ba;">💳</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #0070ba;">PayPal</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                                    <input type="radio" name="withdrawMethod" value="bank" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #ffcc00;">🏦</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #ffcc00;">تحويل بنكي</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                                    <input type="radio" name="withdrawMethod" value="western" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #ffcc00;">💰</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #ffcc00;">Western Union</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;">
+                                    <input type="radio" name="withdrawMethod" value="crypto" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #f7931a;">₿</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #f7931a;">عملة رقمية</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="withdrawDetails">تفاصيل السحب *</label>
+                            <textarea id="withdrawDetails" name="withdrawDetails" required placeholder="أدخل تفاصيل الحساب المصرفي أو بريد PayPal أو عنوان المحفظة الرقمية" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="withdrawPassword">كلمة مرور الحساب للتأكيد *</label>
+                            <input type="password" id="withdrawPassword" name="withdrawPassword" required placeholder="أدخل كلمة مرور حسابك">
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1rem; background: #f59e0b; color: white;" data-original-text="⚠️ طلب السحب (يتطلب تفعيل الحساب)">
+                            ⚠️ طلب السحب (يتطلب تفعيل الحساب)
+                        </button>
+                    </form>
+
+                    <!-- Activation CTA -->
+                    <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem; text-align: center;">
+                        <h4 style="margin-bottom: 1rem;">🚀 فعل حسابك الآن!</h4>
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem; opacity: 0.9;">
+                            أودع 100 دولار لتفعيل حسابك واسحب جميع أرباحك فوراً
+                        </p>
+                        <a href="deposit.html" class="btn" style="background: #FFD700; color: #1E3A8A; font-weight: bold; padding: 1rem 2rem; text-decoration: none; display: inline-block; border-radius: 25px;">
+                            💳 تفعيل الحساب الآن
+                        </a>
+                        <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8;">
+                            ✅ مبلغ التفعيل قابل للاسترداد بالكامل
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Withdraw Information -->
+                <div>
+                    <!-- Why Activation Required -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🔒 لماذا تفعيل الحساب؟</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f0fdf4; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">🛡️</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">حماية من الاحتيال</div>
+                                    <div style="font-size: 0.9rem; color: #16a34a;">منع استخدام الحسابات المزيفة والوهمية</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #eff6ff; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">🏛️</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #1e40af;">متطلبات قانونية</div>
+                                    <div style="font-size: 0.9rem; color: #2563eb;">الامتثال لقوانين مكافحة غسيل الأموال</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fefce8; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">⚡</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">معالجة أسرع</div>
+                                    <div style="font-size: 0.9rem; color: #ca8a04;">الحسابات المفعلة تحصل على أولوية في المعالجة</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fdf2f8; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">💎</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #be185d;">حدود أعلى</div>
+                                    <div style="font-size: 0.9rem; color: #db2777;">إمكانية سحب مبالغ أكبر بدون قيود</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Withdrawal History -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">📋 سجل السحوبات</h3>
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">سحب PayPal</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">15 يناير 2024</div>
+                                </div>
+                                <div>
+                                    <div style="color: #10B981; font-weight: bold;">$200.00</div>
+                                    <div style="font-size: 0.8rem; color: #10B981;">✅ مكتمل</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">تحويل بنكي</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">8 يناير 2024</div>
+                                </div>
+                                <div>
+                                    <div style="color: #10B981; font-weight: bold;">$350.00</div>
+                                    <div style="font-size: 0.8rem; color: #10B981;">✅ مكتمل</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">Western Union</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">2 يناير 2024</div>
+                                </div>
+                                <div>
+                                    <div style="color: #10B981; font-weight: bold;">$150.00</div>
+                                    <div style="font-size: 0.8rem; color: #10B981;">✅ مكتمل</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <div style="color: #64748b; font-size: 0.9rem;">إجمالي السحوبات: <span style="color: #10B981; font-weight: bold;">$700.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Withdrawals -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">💸 سحوبات حديثة من المستخدمين</h3>
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">محمد من السعودية</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">منذ 3 دقائق</div>
+                                </div>
+                                <div style="color: #10B981; font-weight: bold;">$450.00</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #eff6ff; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #1e40af;">فاطمة من الإمارات</div>
+                                    <div style="font-size: 0.8rem; color: #2563eb;">منذ 8 دقائق</div>
+                                </div>
+                                <div style="color: #3b82f6; font-weight: bold;">$275.50</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fefce8; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">علي من قطر</div>
+                                    <div style="font-size: 0.8rem; color: #ca8a04;">منذ 15 دقيقة</div>
+                                </div>
+                                <div style="color: #eab308; font-weight: bold;">$680.25</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fdf2f8; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #be185d;">سارة من الكويت</div>
+                                    <div style="font-size: 0.8rem; color: #db2777;">منذ 22 دقيقة</div>
+                                </div>
+                                <div style="color: #ec4899; font-weight: bold;">$320.00</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">خالد من البحرين</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">منذ 28 دقيقة</div>
+                                </div>
+                                <div style="color: #10B981; font-weight: bold;">$890.75</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                            جميع هؤلاء المستخدمين لديهم حسابات مفعلة
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activation Process -->
+            <div style="background: linear-gradient(135deg, #1E3A8A, #3730a3); color: white; padding: 3rem; border-radius: 15px; margin-top: 3rem; text-align: center;">
+                <h3 style="margin-bottom: 2rem; font-size: 2rem;">🎯 خطوات تفعيل الحساب</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">1️⃣</div>
+                        <div style="font-weight: bold; margin-bottom: 0.5rem;">أودع 100 دولار</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">مبلغ التفعيل المطلوب</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">2️⃣</div>
+                        <div style="font-weight: bold; margin-bottom: 0.5rem;">تفعيل تلقائي</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">خلال 24 ساعة</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">3️⃣</div>
+                        <div style="font-weight: bold; margin-bottom: 0.5rem;">اسحب أرباحك</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">بدون قيود أو حدود</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">4️⃣</div>
+                        <div style="font-weight: bold; margin-bottom: 0.5rem;">استرد مبلغ التفعيل</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">100 دولار + أرباحك</div>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="deposit.html" class="btn" style="background: #FFD700; color: #1E3A8A; font-weight: bold; padding: 1.5rem 3rem; text-decoration: none; display: inline-block; border-radius: 50px; font-size: 1.2rem;">
+                        🚀 ابدأ التفعيل الآن
+                    </a>
+                </div>
+            </div>
+
+            <!-- Terms Notice -->
+            <div style="background: #f8fafc; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 15px; margin-top: 3rem;">
+                <h4 style="color: #1E3A8A; margin-bottom: 1rem;">📋 شروط وأحكام السحب</h4>
+                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">
+                    <ul style="margin: 0; padding-right: 1rem;">
+                        <li>الحد الأدنى للسحب 10 دولار أمريكي</li>
+                        <li>تتم معالجة طلبات السحب خلال 24-48 ساعة للحسابات المفعلة</li>
+                        <li>يتطلب تفعيل الحساب بإيداع 100 دولار قبل السحب الأول</li>
+                        <li>مبلغ التفعيل قابل للاسترداد بالكامل مع أول سحب</li>
+                        <li>رسوم المعالجة: 0% (مجاناً تماماً)</li>
+                        <li>جميع المعاملات محمية بتشفير SSL 256-bit</li>
+                        <li>يمكن إلغاء طلب السحب خلال ساعة من الطلب</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GoldenEarn. جميع الحقوق محفوظة. | <a href="#" style="color: #FFD700;">الشروط والأحكام</a> | <a href="#" style="color: #FFD700;">سياسة الخصوصية</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

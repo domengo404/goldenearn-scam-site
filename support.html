@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم الفني - GoldenEarn | نحن هنا لمساعدتك</title>
+    <meta name="description" content="تواصل مع فريق الدعم الفني في GoldenEarn. نحن متاحون 24/7 لمساعدتك في جميع استفساراتك ومشاكلك.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">GoldenEarn</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="support.html" style="color: #10B981; font-weight: bold;">الدعم الفني</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary">تسجيل الدخول</a>
+                <a href="register.html" class="btn btn-primary">إنشاء حساب</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Support Section -->
+    <section class="dashboard">
+        <div class="dashboard-container">
+            <!-- Support Header -->
+            <div style="background: linear-gradient(135deg, #1E3A8A, #3730a3); color: white; padding: 3rem; border-radius: 15px; text-align: center; margin-bottom: 3rem; box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">🎧 مركز الدعم الفني</h1>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem;">نحن هنا لمساعدتك 24/7 - فريقنا المتخصص جاهز للإجابة على جميع استفساراتك</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                        <div style="font-weight: bold;">استجابة فورية</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">خلال 5 دقائق</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+                        <div style="font-weight: bold;">دعم عربي</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">فريق متخصص</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔄</div>
+                        <div style="font-weight: bold;">متاح 24/7</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">طوال أيام الأسبوع</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                        <div style="font-weight: bold;">خبرة عالية</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">فريق محترف</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Contact Form -->
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #1E3A8A; margin-bottom: 1.5rem;">📝 تواصل معنا</h2>
+                    
+                    <form id="supportForm">
+                        <div class="form-group">
+                            <label for="supportName">الاسم الكامل *</label>
+                            <input type="text" id="supportName" name="supportName" required placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportEmail">البريد الإلكتروني *</label>
+                            <input type="email" id="supportEmail" name="supportEmail" required placeholder="example@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportPhone">رقم الهاتف</label>
+                            <input type="tel" id="supportPhone" name="supportPhone" placeholder="+966xxxxxxxxx">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportCategory">نوع الاستفسار *</label>
+                            <select id="supportCategory" name="supportCategory" required>
+                                <option value="">اختر نوع الاستفسار</option>
+                                <option value="account">مشاكل الحساب</option>
+                                <option value="deposit">مشاكل الإيداع</option>
+                                <option value="withdrawal">مشاكل السحب</option>
+                                <option value="tasks">مشاكل المهام</option>
+                                <option value="technical">مشاكل تقنية</option>
+                                <option value="billing">مشاكل الفواتير</option>
+                                <option value="general">استفسار عام</option>
+                                <option value="complaint">شكوى</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportPriority">أولوية الطلب *</label>
+                            <select id="supportPriority" name="supportPriority" required>
+                                <option value="">اختر الأولوية</option>
+                                <option value="low">منخفضة</option>
+                                <option value="medium">متوسطة</option>
+                                <option value="high">عالية</option>
+                                <option value="urgent">عاجلة</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportSubject">موضوع الرسالة *</label>
+                            <input type="text" id="supportSubject" name="supportSubject" required placeholder="اكتب موضوع رسالتك">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportMessage">تفاصيل الاستفسار *</label>
+                            <textarea id="supportMessage" name="supportMessage" required placeholder="اشرح مشكلتك أو استفسارك بالتفصيل..." rows="5"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supportFile">إرفاق ملف (اختياري)</label>
+                            <input type="file" id="supportFile" name="supportFile" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem;">الحد الأقصى: 5 ميجابايت | الصيغ المدعومة: JPG, PNG, PDF, DOC</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1rem;" data-original-text="📤 إرسال الرسالة">
+                            📤 إرسال الرسالة
+                        </button>
+                    </form>
+
+                    <!-- Contact Info -->
+                    <div style="background: #f0fdf4; border: 1px solid #10B981; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                        <h4 style="color: #065f46; margin-bottom: 1rem;">📞 طرق التواصل الأخرى</h4>
+                        <div style="color: #16a34a; font-size: 0.9rem; line-height: 1.8;">
+                            <div><strong>📧 البريد الإلكتروني:</strong> support@goldenearn.com</div>
+                            <div><strong>📱 واتساب:</strong> +1-800-GOLDEN-1</div>
+                            <div><strong>☎️ الهاتف:</strong> +1-800-465-3361</div>
+                            <div><strong>💬 الدردشة المباشرة:</strong> متاحة في الموقع</div>
+                            <div><strong>🕐 ساعات العمل:</strong> 24/7 طوال أيام الأسبوع</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ and Support Info -->
+                <div>
+                    <!-- FAQ Section -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">❓ الأسئلة الشائعة</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">كيف يمكنني سحب أرباحي؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    يمكنك سحب أرباحك بعد تفعيل حسابك بإيداع 100 دولار. السحب متاح عبر PayPal، التحويل البنكي، أو Western Union.
+                                </div>
+                            </details>
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">ما هو الحد الأدنى للسحب؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    الحد الأدنى للسحب هو 10 دولار أمريكي، ويتم معالجة طلبات السحب خلال 24-48 ساعة.
+                                </div>
+                            </details>
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">لماذا أحتاج لتفعيل حسابي؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    تفعيل الحساب إجراء أمني مطلوب لحماية أموالك والامتثال للقوانين المالية الدولية. مبلغ التفعيل قابل للاسترداد بالكامل.
+                                </div>
+                            </details>
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">كم يمكنني أن أربح يومياً؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    يمكنك ربح من 50 إلى 500 دولار يومياً حسب عدد المهام التي تكملها ونوعها. المتوسط اليومي للمستخدمين النشطين هو 150 دولار.
+                                </div>
+                            </details>
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">هل المنصة آمنة وموثوقة؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    نعم، المنصة مرخصة ومنظمة من قبل هيئة الأوراق المالية الدولية، ونستخدم تشفير SSL 256-bit لحماية بياناتك.
+                                </div>
+                            </details>
+                            <details style="background: #f8fafc; padding: 1rem; border-radius: 8px; cursor: pointer;">
+                                <summary style="font-weight: bold; color: #1E3A8A; margin-bottom: 0.5rem;">كيف أحصل على مهام أكثر؟</summary>
+                                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-top: 0.5rem;">
+                                    كلما زاد نشاطك وتقييمك، كلما حصلت على مهام أكثر وأعلى قيمة. الأعضاء المفعلين يحصلون على أولوية في المهام الحصرية.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Support Stats -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">📊 إحصائيات الدعم</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f0fdf4; border-radius: 8px;">
+                                <span>متوسط وقت الاستجابة</span>
+                                <span style="font-weight: bold; color: #10B981;">3 دقائق</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #eff6ff; border-radius: 8px;">
+                                <span>معدل حل المشاكل</span>
+                                <span style="font-weight: bold; color: #3b82f6;">98.5%</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fefce8; border-radius: 8px;">
+                                <span>تقييم رضا العملاء</span>
+                                <span style="font-weight: bold; color: #eab308;">4.9/5</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fdf2f8; border-radius: 8px;">
+                                <span>طلبات الدعم اليوم</span>
+                                <span style="font-weight: bold; color: #ec4899;">247</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Chat -->
+                    <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                        <h3 style="margin-bottom: 1rem;">💬 دردشة مباشرة</h3>
+                        <p style="margin-bottom: 1.5rem; opacity: 0.9;">تحدث مع أحد ممثلي خدمة العملاء الآن</p>
+                        <button onclick="startLiveChat()" style="background: #FFD700; color: #1E3A8A; border: none; padding: 1rem 2rem; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 1.1rem;">
+                            🚀 بدء الدردشة الآن
+                        </button>
+                        <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            ⚡ متاح الآن: 12 ممثل خدمة عملاء
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knowledge Base -->
+            <div style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 3rem;">
+                <h3 style="color: #1E3A8A; margin-bottom: 2rem; text-align: center;">📚 قاعدة المعرفة</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: #f0fdf4; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+                        <h4 style="color: #065f46; margin-bottom: 1rem;">دليل البداية</h4>
+                        <p style="color: #16a34a; font-size: 0.9rem; margin-bottom: 1rem;">تعلم كيفية البدء في الربح من أول يوم</p>
+                        <a href="#" style="color: #10B981; font-weight: bold; text-decoration: none;">اقرأ المزيد →</a>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #eff6ff; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">💳</div>
+                        <h4 style="color: #1e40af; margin-bottom: 1rem;">دليل الإيداع والسحب</h4>
+                        <p style="color: #2563eb; font-size: 0.9rem; margin-bottom: 1rem;">كل ما تحتاج معرفته عن المعاملات المالية</p>
+                        <a href="#" style="color: #3b82f6; font-weight: bold; text-decoration: none;">اقرأ المزيد →</a>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #fefce8; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <h4 style="color: #a16207; margin-bottom: 1rem;">دليل المهام</h4>
+                        <p style="color: #ca8a04; font-size: 0.9rem; margin-bottom: 1rem;">كيفية إكمال المهام وزيادة أرباحك</p>
+                        <a href="#" style="color: #eab308; font-weight: bold; text-decoration: none;">اقرأ المزيد →</a>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #fdf2f8; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+                        <h4 style="color: #be185d; margin-bottom: 1rem;">الأمان والحماية</h4>
+                        <p style="color: #db2777; font-size: 0.9rem; margin-bottom: 1rem;">كيف نحمي حسابك وأموالك</p>
+                        <a href="#" style="color: #ec4899; font-weight: bold; text-decoration: none;">اقرأ المزيد →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GoldenEarn. جميع الحقوق محفوظة. | <a href="#" style="color: #FFD700;">الشروط والأحكام</a> | <a href="#" style="color: #FFD700;">سياسة الخصوصية</a></p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">مرخص من قبل هيئة الأوراق المالية الدولية | رقم الترخيص: FSA-2024-GE-001</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function startLiveChat() {
+            showMessage('تم فتح نافذة الدردشة المباشرة. سيتم توصيلك بأحد ممثلي خدمة العملاء خلال ثوانٍ...', 'success');
+            
+            // محاكاة فتح نافذة دردشة
+            setTimeout(() => {
+                showMessage('مرحباً! أنا سارة من فريق الدعم الفني. كيف يمكنني مساعدتك اليوم؟', 'success');
+            }, 3000);
+        }
+
+        // معالجة نموذج الدعم
+        document.getElementById('supportForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showLoading(this);
+            
+            setTimeout(() => {
+                hideLoading(this);
+                showMessage('تم إرسال رسالتك بنجاح! سيتم الرد عليك خلال 5 دقائق على البريد الإلكتروني المسجل.', 'success');
+                this.reset();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+

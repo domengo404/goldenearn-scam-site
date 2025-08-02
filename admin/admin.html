@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن - GoldenEarn | إدارة المنصة</title>
+    <meta name="description" content="لوحة تحكم المدير العام لمنصة GoldenEarn - إدارة المستخدمين والمعاملات والإحصائيات.">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body style="margin: 0; background: #f8fafc;">
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">👑</div>
+            <h2 style="color: #FFD700; margin-bottom: 0.25rem;">GoldenEarn</h2>
+            <div style="font-size: 0.9rem; opacity: 0.8;">لوحة تحكم الأدمن</div>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; margin-bottom: 2rem; text-align: center;">
+            <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">مرحباً</div>
+            <div style="font-weight: bold;">المدير العام</div>
+            <div style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.25rem;">آخر دخول: الآن</div>
+        </div>
+
+        <ul class="admin-nav">
+            <li><a href="#dashboard" class="active" onclick="showSection('dashboard')">📊 الرئيسية</a></li>
+            <li><a href="#users" onclick="showSection('users')">👥 المستخدمين</a></li>
+            <li><a href="#deposits" onclick="showSection('deposits')">💳 الإيداعات</a></li>
+            <li><a href="#withdrawals" onclick="showSection('withdrawals')">💸 السحوبات</a></li>
+            <li><a href="#tasks" onclick="showSection('tasks')">📋 المهام</a></li>
+            <li><a href="#earnings" onclick="showSection('earnings')">💰 الأرباح</a></li>
+            <li><a href="#reports" onclick="showSection('reports')">📈 التقارير</a></li>
+            <li><a href="#settings" onclick="showSection('settings')">⚙️ الإعدادات</a></li>
+            <li><a href="../index.html" style="color: #ef4444;">🚪 تسجيل خروج</a></li>
+        </ul>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="admin-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #1E3A8A;">📊 لوحة التحكم الرئيسية</h1>
+                <div style="font-size: 0.9rem; color: #64748b;">
+                    آخر تحديث: <span id="lastUpdate">الآن</span>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number admin-users-count">847392</div>
+                    <div class="admin-stat-label">👥 إجمالي المستخدمين</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number admin-revenue">$12847293</div>
+                    <div class="admin-stat-label">💰 إجمالي الإيرادات</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number admin-deposits">$2847392</div>
+                    <div class="admin-stat-label">💳 إجمالي الإيداعات</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number admin-withdrawals">$1247293</div>
+                    <div class="admin-stat-label">💸 إجمالي السحوبات</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number">23847</div>
+                    <div class="admin-stat-label">📋 مهام اليوم</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number">4.9</div>
+                    <div class="admin-stat-label">⭐ تقييم المنصة</div>
+                </div>
+            </div>
+
+            <!-- Charts and Analytics -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Revenue Chart -->
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">📈 الإيرادات الشهرية</h3>
+                    <div style="background: #f8fafc; padding: 1.5rem; border-radius: 10px;">
+                        <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.5rem; text-align: center; height: 200px; align-items: end;">
+                            <div style="background: #10B981; border-radius: 4px; height: 60%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">85K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 75%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">92K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 45%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">67K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 80%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">98K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 90%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">105K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 65%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">78K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 85%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">102K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 95%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">115K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 70%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">89K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 100%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">125K</div>
+                            <div style="background: #10B981; border-radius: 4px; height: 85%; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">108K</div>
+                            <div style="background: #FFD700; border-radius: 4px; height: 90%; display: flex; align-items: end; justify-content: center; color: #1E3A8A; font-size: 0.7rem; font-weight: bold;">118K</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.5rem; text-align: center; margin-top: 0.5rem; font-size: 0.7rem; color: #64748b;">
+                            <div>يناير</div><div>فبراير</div><div>مارس</div><div>أبريل</div><div>مايو</div><div>يونيو</div>
+                            <div>يوليو</div><div>أغسطس</div><div>سبتمبر</div><div>أكتوبر</div><div>نوفمبر</div><div>ديسمبر</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: #64748b; font-size: 0.9rem;">
+                        إجمالي العام: <span style="color: #10B981; font-weight: bold;">$1,284,000</span>
+                        | نمو: <span style="color: #10B981; font-weight: bold;">+23%</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">⚡ إجراءات سريعة</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <button onclick="showSection('users')" style="background: #10B981; color: white; border: none; padding: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold;">👥 إدارة المستخدمين</button>
+                        <button onclick="showSection('deposits')" style="background: #3b82f6; color: white; border: none; padding: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold;">💳 مراجعة الإيداعات</button>
+                        <button onclick="showSection('withdrawals')" style="background: #eab308; color: white; border: none; padding: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold;">💸 معالجة السحوبات</button>
+                        <button onclick="showSection('tasks')" style="background: #ec4899; color: white; border: none; padding: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold;">📋 إدارة المهام</button>
+                        <button onclick="showSection('reports')" style="background: #6366f1; color: white; border: none; padding: 1rem; border-radius: 10px; cursor: pointer; font-weight: bold;">📈 عرض التقارير</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🔄 النشاط الحديث</h3>
+                <div style="display: grid; gap: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f0fdf4; border-radius: 8px;">
+                        <div>
+                            <div style="font-weight: bold; color: #065f46;">مستخدم جديد: أحمد محمد</div>
+                            <div style="font-size: 0.8rem; color: #16a34a;">تسجيل من السعودية</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">منذ دقيقتين</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #eff6ff; border-radius: 8px;">
+                        <div>
+                            <div style="font-weight: bold; color: #1e40af;">إيداع جديد: $500</div>
+                            <div style="font-size: 0.8rem; color: #2563eb;">فاطمة علي - الإمارات</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">منذ 5 دقائق</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fefce8; border-radius: 8px;">
+                        <div>
+                            <div style="font-weight: bold; color: #a16207;">طلب سحب: $250</div>
+                            <div style="font-size: 0.8rem; color: #ca8a04;">محمد خالد - قطر</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">منذ 8 دقائق</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fdf2f8; border-radius: 8px;">
+                        <div>
+                            <div style="font-weight: bold; color: #be185d;">مهمة مكتملة: استبيان</div>
+                            <div style="font-size: 0.8rem; color: #db2777;">سارة أحمد - الكويت</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">منذ 12 دقيقة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users" class="admin-section" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #1E3A8A;">👥 إدارة المستخدمين</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" placeholder="البحث عن مستخدم..." style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                    <button style="background: #10B981; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">🔍 بحث</button>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>الرصيد</th>
+                            <th>الحالة</th>
+                            <th>تاريخ التسجيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Deposits Section -->
+        <div id="deposits" class="admin-section" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #1E3A8A;">💳 إدارة الإيداعات</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <select style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                        <option>جميع الحالات</option>
+                        <option>في الانتظار</option>
+                        <option>مكتمل</option>
+                        <option>مرفوض</option>
+                    </select>
+                    <button style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">📊 تصدير</button>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>المستخدم</th>
+                            <th>المبلغ</th>
+                            <th>طريقة الدفع</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>أحمد محمد</td>
+                            <td>$500.00</td>
+                            <td>PayPal</td>
+                            <td><span class="status-badge pending">في الانتظار</span></td>
+                            <td>2024-02-08 14:30</td>
+                            <td>
+                                <button style="background: #10B981; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; margin-left: 0.25rem;">موافقة</button>
+                                <button style="background: #ef4444; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer;">رفض</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>فاطمة علي</td>
+                            <td>$1000.00</td>
+                            <td>Visa</td>
+                            <td><span class="status-badge active">مكتمل</span></td>
+                            <td>2024-02-08 13:15</td>
+                            <td>
+                                <button style="background: #64748b; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer;">عرض</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1003</td>
+                            <td>محمد خالد</td>
+                            <td>$250.00</td>
+                            <td>تحويل بنكي</td>
+                            <td><span class="status-badge pending">في الانتظار</span></td>
+                            <td>2024-02-08 12:45</td>
+                            <td>
+                                <button style="background: #10B981; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; margin-left: 0.25rem;">موافقة</button>
+                                <button style="background: #ef4444; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer;">رفض</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Withdrawals Section -->
+        <div id="withdrawals" class="admin-section" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #1E3A8A;">💸 إدارة السحوبات</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <select style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                        <option>جميع الحالات</option>
+                        <option>في الانتظار</option>
+                        <option>مكتمل</option>
+                        <option>مرفوض</option>
+                    </select>
+                    <button style="background: #eab308; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">💰 معالجة جماعية</button>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <table id="requestsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>المستخدم</th>
+                            <th>المبلغ</th>
+                            <th>طريقة السحب</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div id="tasks" class="admin-section" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="color: #1E3A8A;">📋 إدارة المهام</h1>
+                <button style="background: #10B981; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold;">➕ إضافة مهمة جديدة</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1rem;">📊 إحصائيات المهام</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                            <span>المهام النشطة</span>
+                            <span style="font-weight: bold; color: #10B981;">247</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #eff6ff; border-radius: 8px;">
+                            <span>المهام المكتملة اليوم</span>
+                            <span style="font-weight: bold; color: #3b82f6;">1,847</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fefce8; border-radius: 8px;">
+                            <span>متوسط المكافأة</span>
+                            <span style="font-weight: bold; color: #eab308;">$12.50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1rem;">🎯 أفضل المهام</h3>
+                    <div style="display: grid; gap: 0.75rem;">
+                        <div style="padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                            <div style="font-weight: bold; margin-bottom: 0.25rem;">استبيان المنتجات الغذائية</div>
+                            <div style="font-size: 0.8rem; color: #64748b;">معدل الإكمال: 94% | المكافأة: $12.50</div>
+                        </div>
+                        <div style="padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                            <div style="font-weight: bold; margin-bottom: 0.25rem;">تقييم التطبيقات</div>
+                            <div style="font-size: 0.8rem; color: #64748b;">معدل الإكمال: 89% | المكافأة: $8.75</div>
+                        </div>
+                        <div style="padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                            <div style="font-weight: bold; margin-bottom: 0.25rem;">مشاهدة الإعلانات</div>
+                            <div style="font-size: 0.8rem; color: #64748b;">معدل الإكمال: 98% | المكافأة: $3.25</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earnings Section -->
+        <div id="earnings" class="admin-section" style="display: none;">
+            <h1 style="color: #1E3A8A; margin-bottom: 2rem;">💰 تقرير الأرباح</h1>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💵</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #10B981; margin-bottom: 0.5rem;">$47,293</div>
+                    <div style="color: #64748b;">أرباح اليوم</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #3b82f6; margin-bottom: 0.5rem;">$289,847</div>
+                    <div style="color: #64748b;">أرباح الأسبوع</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #eab308; margin-bottom: 0.5rem;">$1,247,293</div>
+                    <div style="color: #64748b;">أرباح الشهر</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #ec4899; margin-bottom: 0.5rem;">$12,847,293</div>
+                    <div style="color: #64748b;">إجمالي الأرباح</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports" class="admin-section" style="display: none;">
+            <h1 style="color: #1E3A8A; margin-bottom: 2rem;">📈 التقارير والتحليلات</h1>
+            
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">📊 تقرير شامل</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button style="background: #10B981; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">📥 تقرير المستخدمين</button>
+                    <button style="background: #3b82f6; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">💳 تقرير الإيداعات</button>
+                    <button style="background: #eab308; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">💸 تقرير السحوبات</button>
+                    <button style="background: #ec4899; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">📋 تقرير المهام</button>
+                    <button style="background: #6366f1; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">💰 تقرير الأرباح</button>
+                    <button style="background: #8b5cf6; color: white; border: none; padding: 1rem; border-radius: 8px; cursor: pointer;">📈 تقرير شامل</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="admin-section" style="display: none;">
+            <h1 style="color: #1E3A8A; margin-bottom: 2rem;">⚙️ إعدادات المنصة</h1>
+            
+            <div style="display: grid; gap: 2rem;">
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🔧 الإعدادات العامة</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <span>الحد الأدنى للسحب</span>
+                            <input type="number" value="10" style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 4px; width: 100px;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <span>مكافأة التسجيل</span>
+                            <input type="number" value="50" style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 4px; width: 100px;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <span>مبلغ تفعيل الحساب</span>
+                            <input type="number" value="100" style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 4px; width: 100px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🎁 إعدادات المكافآت</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <span>مكافأة الإحالة</span>
+                            <input type="number" value="25" style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 4px; width: 100px;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <span>مكافأة الإيداع (%)</span>
+                            <input type="number" value="50" style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 4px; width: 100px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script>
+        function showSection(sectionId) {
+            // إخفاء جميع الأقسام
+            const sections = document.querySelectorAll('.admin-section');
+            sections.forEach(section => section.style.display = 'none');
+            
+            // إظهار القسم المحدد
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // تحديث الروابط النشطة
+            const navLinks = document.querySelectorAll('.admin-nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // تحديث الوقت
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-SA');
+            const lastUpdateElement = document.getElementById('lastUpdate');
+            if (lastUpdateElement) {
+                lastUpdateElement.textContent = timeString;
+            }
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
+

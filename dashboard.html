@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - GoldenEarn | تابع أرباحك ومهامك</title>
+    <meta name="description" content="لوحة تحكم GoldenEarn - تابع رصيدك، أكمل المهام اليومية، واسحب أرباحك بسهولة.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">GoldenEarn</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html" style="color: #10B981; font-weight: bold;">لوحة التحكم</a></li>
+                    <li><a href="deposit.html">إيداع</a></li>
+                    <li><a href="withdraw.html">سحب</a></li>
+                    <li><a href="support.html">الدعم</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <span style="color: #1E3A8A; font-weight: bold;">مرحباً، أحمد محمد</span>
+                <a href="index.html" class="btn btn-secondary">تسجيل خروج</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="dashboard-container">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h1 style="color: #1E3A8A; margin-bottom: 0.5rem;">🎯 مرحباً بك، أحمد محمد!</h1>
+                        <p style="color: #64748b; font-size: 1.1rem;">آخر دخول: اليوم الساعة 2:30 مساءً</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 1rem 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                            <div style="font-size: 0.9rem; opacity: 0.9;">مستوى العضوية</div>
+                            <div style="font-size: 1.3rem; font-weight: bold;">🏆 عضو ذهبي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; align-items: center;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 0.5rem;">💰 رصيدك الحالي</div>
+                        <div class="balance-amount" style="font-size: 3.5rem; font-weight: bold; margin-bottom: 0.5rem;">$1,247.85</div>
+                        <div style="font-size: 1rem; opacity: 0.8;">متاح للسحب فوراً</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 0.5rem;">📈 أرباح اليوم</div>
+                        <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem; color: #FFD700;">$89.50</div>
+                        <div style="font-size: 1rem; opacity: 0.8;">من 7 مهام مكتملة</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 0.5rem;">🎯 هدف اليوم</div>
+                        <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem; color: #FFD700;">$150.00</div>
+                        <div style="font-size: 1rem; opacity: 0.8;">باقي $60.50 فقط</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                    <a href="withdraw.html" class="btn" style="background: #FFD700; color: #1E3A8A; font-weight: bold; padding: 1rem 2rem;">💸 سحب الأرباح</a>
+                    <a href="deposit.html" class="btn" style="background: rgba(255,255,255,0.2); color: white; padding: 1rem 2rem;">💳 إيداع</a>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #10B981; margin-bottom: 0.5rem;" class="completed-tasks">47</div>
+                    <div style="color: #64748b;">مهام مكتملة هذا الشهر</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⭐</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #eab308; margin-bottom: 0.5rem;">4.9</div>
+                    <div style="color: #64748b;">تقييمك في المهام</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #3b82f6; margin-bottom: 0.5rem;">12</div>
+                    <div style="color: #64748b;">أيام متتالية نشطة</div>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                    <div style="font-size: 2rem; font-weight: bold; color: #ec4899; margin-bottom: 0.5rem;">8</div>
+                    <div style="color: #64748b;">إحالات ناجحة</div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Available Tasks -->
+                <div class="dashboard-card">
+                    <h3>🎯 المهام المتاحة اليوم</h3>
+                    <div class="tasks-list" style="display: grid; gap: 1rem;">
+                        <div class="task-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f0fdf4; border-radius: 10px; border-left: 4px solid #10B981;">
+                            <div class="task-info">
+                                <h4 style="color: #065f46; margin-bottom: 0.25rem;">استبيان عن المنتجات الغذائية</h4>
+                                <p style="color: #16a34a; font-size: 0.9rem;">المكافأة: $12.50 | الوقت المطلوب: 15 دقيقة</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="completeTask(this, '$12.50')">ابدأ المهمة</button>
+                        </div>
+                        <div class="task-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #eff6ff; border-radius: 10px; border-left: 4px solid #3b82f6;">
+                            <div class="task-info">
+                                <h4 style="color: #1e40af; margin-bottom: 0.25rem;">تقييم تطبيق جديد</h4>
+                                <p style="color: #2563eb; font-size: 0.9rem;">المكافأة: $8.75 | الوقت المطلوب: 10 دقائق</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="completeTask(this, '$8.75')">ابدأ المهمة</button>
+                        </div>
+                        <div class="task-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fefce8; border-radius: 10px; border-left: 4px solid #eab308;">
+                            <div class="task-info">
+                                <h4 style="color: #a16207; margin-bottom: 0.25rem;">مشاهدة إعلان تجاري</h4>
+                                <p style="color: #ca8a04; font-size: 0.9rem;">المكافأة: $3.25 | الوقت المطلوب: 2 دقيقة</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="completeTask(this, '$3.25')">ابدأ المهمة</button>
+                        </div>
+                        <div class="task-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fdf2f8; border-radius: 10px; border-left: 4px solid #ec4899;">
+                            <div class="task-info">
+                                <h4 style="color: #be185d; margin-bottom: 0.25rem;">استبيان عن السفر والسياحة</h4>
+                                <p style="color: #db2777; font-size: 0.9rem;">المكافأة: $15.00 | الوقت المطلوب: 20 دقيقة</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="completeTask(this, '$15.00')">ابدأ المهمة</button>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <div style="color: #64748b; font-size: 0.9rem;">إجمالي الأرباح المتاحة: <span style="color: #10B981; font-weight: bold;">$39.50</span></div>
+                    </div>
+                </div>
+
+                <!-- Earnings Chart -->
+                <div class="dashboard-card">
+                    <h3>📊 أرباحك الأسبوعية</h3>
+                    <div style="background: #f8fafc; padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
+                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; text-align: center;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">السبت</div>
+                                <div style="height: 60px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$85</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">الأحد</div>
+                                <div style="height: 45px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$67</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">الاثنين</div>
+                                <div style="height: 80px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$92</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">الثلاثاء</div>
+                                <div style="height: 70px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$78</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">الأربعاء</div>
+                                <div style="height: 95px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$105</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">الخميس</div>
+                                <div style="height: 55px; background: #10B981; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.8rem; font-weight: bold;">$73</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem;">اليوم</div>
+                                <div style="height: 65px; background: #FFD700; border-radius: 4px; display: flex; align-items: end; justify-content: center; color: #1E3A8A; font-size: 0.8rem; font-weight: bold;">$89</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="color: #64748b; font-size: 0.9rem;">إجمالي الأسبوع: <span style="color: #10B981; font-weight: bold;">$589.50</span></div>
+                        <div style="color: #10B981; font-size: 0.8rem; margin-top: 0.25rem;">↗️ زيادة 23% عن الأسبوع الماضي</div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-card">
+                    <h3>💳 آخر المعاملات</h3>
+                    <div style="display: grid; gap: 0.75rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                            <div>
+                                <div style="font-weight: bold; color: #065f46;">استبيان مكتمل</div>
+                                <div style="font-size: 0.8rem; color: #16a34a;">اليوم 2:15 مساءً</div>
+                            </div>
+                            <div style="color: #10B981; font-weight: bold;">+$12.50</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #eff6ff; border-radius: 8px;">
+                            <div>
+                                <div style="font-weight: bold; color: #1e40af;">تقييم تطبيق</div>
+                                <div style="font-size: 0.8rem; color: #2563eb;">اليوم 1:45 مساءً</div>
+                            </div>
+                            <div style="color: #3b82f6; font-weight: bold;">+$8.75</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fef3c7; border-radius: 8px;">
+                            <div>
+                                <div style="font-weight: bold; color: #a16207;">سحب أرباح</div>
+                                <div style="font-size: 0.8rem; color: #ca8a04;">أمس 4:30 مساءً</div>
+                            </div>
+                            <div style="color: #eab308; font-weight: bold;">-$200.00</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                            <div>
+                                <div style="font-weight: bold; color: #065f46;">مكافأة إحالة</div>
+                                <div style="font-size: 0.8rem; color: #16a34a;">أمس 11:20 صباحاً</div>
+                            </div>
+                            <div style="color: #10B981; font-weight: bold;">+$25.00</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fdf2f8; border-radius: 8px;">
+                            <div>
+                                <div style="font-weight: bold; color: #be185d;">مشاهدة إعلان</div>
+                                <div style="font-size: 0.8rem; color: #db2777;">أمس 10:15 صباحاً</div>
+                            </div>
+                            <div style="color: #ec4899; font-weight: bold;">+$3.25</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="#" style="color: #10B981; font-weight: bold; text-decoration: none;">عرض جميع المعاملات →</a>
+                    </div>
+                </div>
+
+                <!-- Referral Program -->
+                <div class="dashboard-card">
+                    <h3>👥 برنامج الإحالة</h3>
+                    <div style="background: linear-gradient(135deg, #ec4899, #be185d); color: white; padding: 1.5rem; border-radius: 10px; text-align: center; margin-bottom: 1rem;">
+                        <div style="font-size: 1.1rem; margin-bottom: 0.5rem;">أرباحك من الإحالات</div>
+                        <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;">$200.00</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">من 8 إحالات ناجحة</div>
+                    </div>
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                        <div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">رابط الإحالة الخاص بك:</div>
+                        <div style="background: white; padding: 0.75rem; border-radius: 5px; font-family: monospace; font-size: 0.8rem; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+                            <span>https://goldenearn.com/ref/ahmed123</span>
+                            <button onclick="copyReferralLink()" style="background: #10B981; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">نسخ</button>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">احصل على 25 دولار لكل صديق يسجل</div>
+                        <a href="#" style="color: #10B981; font-weight: bold; text-decoration: none;">شارك الآن واربح أكثر →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 2rem;">
+                <h3 style="color: #1E3A8A; margin-bottom: 1.5rem; text-align: center;">🏆 إنجازاتك</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <div style="text-align: center; padding: 1rem; background: #f0fdf4; border-radius: 10px; border: 2px solid #10B981;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥇</div>
+                        <div style="font-weight: bold; color: #065f46; margin-bottom: 0.25rem;">عضو ذهبي</div>
+                        <div style="font-size: 0.8rem; color: #16a34a;">أكمل 50+ مهمة</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #eff6ff; border-radius: 10px; border: 2px solid #3b82f6;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                        <div style="font-weight: bold; color: #1e40af; margin-bottom: 0.25rem;">سريع البرق</div>
+                        <div style="font-size: 0.8rem; color: #2563eb;">أكمل 10 مهام في يوم واحد</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fefce8; border-radius: 10px; border: 2px solid #eab308;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                        <div style="font-weight: bold; color: #a16207; margin-bottom: 0.25rem;">دقيق الهدف</div>
+                        <div style="font-size: 0.8rem; color: #ca8a04;">حقق هدفك اليومي 7 أيام متتالية</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fdf2f8; border-radius: 10px; border: 2px solid #ec4899;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                        <div style="font-weight: bold; color: #be185d; margin-bottom: 0.25rem;">سفير الإحالة</div>
+                        <div style="font-size: 0.8rem; color: #db2777;">أحل 5+ أصدقاء بنجاح</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #f3f4f6; border-radius: 10px; border: 2px dashed #9ca3af;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔒</div>
+                        <div style="font-weight: bold; color: #6b7280; margin-bottom: 0.25rem;">الخبير المالي</div>
+                        <div style="font-size: 0.8rem; color: #9ca3af;">اربح 1000 دولار إجمالي</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GoldenEarn. جميع الحقوق محفوظة. | <a href="#" style="color: #FFD700;">الشروط والأحكام</a> | <a href="#" style="color: #FFD700;">سياسة الخصوصية</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function copyReferralLink() {
+            const link = "https://goldenearn.com/ref/ahmed123";
+            navigator.clipboard.writeText(link).then(() => {
+                showMessage('تم نسخ رابط الإحالة بنجاح!', 'success');
+            });
+        }
+    </script>
+</body>
+</html>
+

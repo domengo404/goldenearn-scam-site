@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيداع الأموال - GoldenEarn | ضاعف أرباحك</title>
+    <meta name="description" content="أودع في حسابك واحصل على مكافآت إضافية. طرق دفع متعددة وآمنة مع مضاعفة الإيداع حتى 200%.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">GoldenEarn</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="deposit.html" style="color: #10B981; font-weight: bold;">إيداع</a></li>
+                    <li><a href="withdraw.html">سحب</a></li>
+                    <li><a href="support.html">الدعم</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <span style="color: #1E3A8A; font-weight: bold;">مرحباً، أحمد محمد</span>
+                <a href="index.html" class="btn btn-secondary">تسجيل خروج</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Deposit Section -->
+    <section class="dashboard">
+        <div class="dashboard-container">
+            <!-- Promotion Banner -->
+            <div style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #1E3A8A; padding: 2rem; border-radius: 15px; text-align: center; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">🎉 عرض خاص: ضاعف إيداعك!</h1>
+                <p style="font-size: 1.3rem; margin-bottom: 1rem;">احصل على مكافأة إضافية تصل إلى 200% من قيمة إيداعك</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div style="background: rgba(30, 58, 138, 0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold;">+50%</div>
+                        <div style="font-size: 0.9rem;">إيداع 100-499 دولار</div>
+                    </div>
+                    <div style="background: rgba(30, 58, 138, 0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold;">+100%</div>
+                        <div style="font-size: 0.9rem;">إيداع 500-999 دولار</div>
+                    </div>
+                    <div style="background: rgba(30, 58, 138, 0.1); padding: 1rem; border-radius: 10px;">
+                        <div style="font-size: 1.5rem; font-weight: bold;">+200%</div>
+                        <div style="font-size: 0.9rem;">إيداع 1000+ دولار</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                    ⏰ العرض ينتهي خلال: <span id="depositCountdown" style="font-weight: bold;">23:59:45</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Deposit Form -->
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #1E3A8A; margin-bottom: 1.5rem;">💳 إيداع الأموال</h2>
+                    
+                    <!-- Current Balance -->
+                    <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 1.5rem; border-radius: 10px; text-align: center; margin-bottom: 1.5rem;">
+                        <div style="font-size: 1rem; opacity: 0.9; margin-bottom: 0.5rem;">رصيدك الحالي</div>
+                        <div style="font-size: 2.5rem; font-weight: bold;">$1,247.85</div>
+                    </div>
+
+                    <form id="depositForm">
+                        <div class="form-group">
+                            <label for="depositAmount">مبلغ الإيداع (دولار أمريكي) *</label>
+                            <input type="number" id="depositAmount" name="depositAmount" required placeholder="أدخل المبلغ" min="10" step="0.01" onchange="calculateBonus()">
+                            <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem;">الحد الأدنى: 10 دولار</div>
+                        </div>
+
+                        <!-- Bonus Calculator -->
+                        <div id="bonusCalculator" style="background: #f0fdf4; border: 1px solid #10B981; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; display: none;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>مبلغ الإيداع:</span>
+                                <span id="depositAmountDisplay">$0.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>مكافأة الإيداع:</span>
+                                <span id="bonusAmountDisplay" style="color: #10B981; font-weight: bold;">$0.00</span>
+                            </div>
+                            <hr style="margin: 0.5rem 0; border: none; border-top: 1px solid #d1fae5;">
+                            <div style="display: flex; justify-content: space-between; font-weight: bold; color: #065f46;">
+                                <span>إجمالي الرصيد بعد الإيداع:</span>
+                                <span id="totalAmountDisplay">$1,247.85</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>طريقة الدفع *</label>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;" onclick="togglePaymentMethod('paypal')">
+                                    <input type="radio" name="paymentMethod" value="paypal" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #0070ba;">💳</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #0070ba;">PayPal</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;" onclick="togglePaymentMethod('visa')">
+                                    <input type="radio" name="paymentMethod" value="visa" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #1a1f71;">💳</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #1a1f71;">Visa</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;" onclick="togglePaymentMethod('mastercard')">
+                                    <input type="radio" name="paymentMethod" value="mastercard" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #eb001b;">💳</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #eb001b;">Mastercard</div>
+                                </label>
+                                <label style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 10px; cursor: pointer; transition: all 0.3s;" onclick="togglePaymentMethod('bank')">
+                                    <input type="radio" name="paymentMethod" value="bank" style="margin-bottom: 0.5rem;">
+                                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; color: #ffcc00;">🏦</div>
+                                    <div style="font-size: 0.9rem; font-weight: bold; color: #ffcc00;">تحويل بنكي</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- PayPal Method -->
+                        <div id="paypalMethod" class="payment-method" style="display: none;">
+                            <div class="form-group">
+                                <label for="paypalEmail">بريد PayPal الإلكتروني</label>
+                                <input type="email" id="paypalEmail" name="paypalEmail" placeholder="أدخل بريد PayPal الخاص بك">
+                            </div>
+                        </div>
+
+                        <!-- Visa Method -->
+                        <div id="visaMethod" class="payment-method" style="display: none;">
+                            <div class="form-group">
+                                <label for="cardNumber">رقم البطاقة</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="expiryDate">تاريخ الانتهاء</label>
+                                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">اسم حامل البطاقة</label>
+                                <input type="text" id="cardName" name="cardName" placeholder="الاسم كما يظهر على البطاقة">
+                            </div>
+                        </div>
+
+                        <!-- Mastercard Method -->
+                        <div id="mastercardMethod" class="payment-method" style="display: none;">
+                            <div class="form-group">
+                                <label for="mcCardNumber">رقم البطاقة</label>
+                                <input type="text" id="mcCardNumber" name="mcCardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="mcExpiryDate">تاريخ الانتهاء</label>
+                                    <input type="text" id="mcExpiryDate" name="mcExpiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mcCvv">CVV</label>
+                                    <input type="text" id="mcCvv" name="mcCvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mcCardName">اسم حامل البطاقة</label>
+                                <input type="text" id="mcCardName" name="mcCardName" placeholder="الاسم كما يظهر على البطاقة">
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Method -->
+                        <div id="bankMethod" class="payment-method" style="display: none;">
+                            <div style="background: #fef3c7; border: 1px solid #f59e0b; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                                <h4 style="color: #92400e; margin-bottom: 0.5rem;">معلومات التحويل البنكي</h4>
+                                <div style="color: #92400e; font-size: 0.9rem;">
+                                    <div><strong>اسم البنك:</strong> البنك الأهلي التجاري</div>
+                                    <div><strong>رقم الحساب:</strong> 1234567890123456</div>
+                                    <div><strong>IBAN:</strong> SA1234567890123456789012</div>
+                                    <div><strong>اسم المستفيد:</strong> GoldenEarn Ltd</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="transferReference">رقم المرجع/الإيصال</label>
+                                <input type="text" id="transferReference" name="transferReference" placeholder="أدخل رقم المرجع من إيصال التحويل">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1rem;" data-original-text="💰 إيداع الآن">
+                            💰 إيداع الآن
+                        </button>
+                    </form>
+
+                    <!-- Security Notice -->
+                    <div style="background: #eff6ff; border: 1px solid #3b82f6; padding: 1rem; border-radius: 10px; margin-top: 1.5rem;">
+                        <h4 style="color: #1e40af; margin-bottom: 0.5rem;">🔒 أمان المدفوعات</h4>
+                        <ul style="color: #2563eb; font-size: 0.9rem; margin: 0; padding-right: 1rem;">
+                            <li>تشفير SSL 256-bit لحماية بياناتك</li>
+                            <li>معالجة آمنة عبر بوابات دفع معتمدة</li>
+                            <li>عدم حفظ بيانات البطاقات على خوادمنا</li>
+                            <li>مراقبة 24/7 لكشف الأنشطة المشبوهة</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Deposit Benefits -->
+                <div>
+                    <!-- Bonus Tiers -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🎁 مستويات المكافآت</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fef3c7; border-radius: 10px; border-left: 4px solid #eab308;">
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">المستوى البرونزي</div>
+                                    <div style="font-size: 0.9rem; color: #ca8a04;">إيداع 100-499 دولار</div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #eab308;">+50%</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f3f4f6; border-radius: 10px; border-left: 4px solid #6b7280;">
+                                <div>
+                                    <div style="font-weight: bold; color: #374151;">المستوى الفضي</div>
+                                    <div style="font-size: 0.9rem; color: #6b7280;">إيداع 500-999 دولار</div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #6b7280;">+100%</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #fef3c7; border-radius: 10px; border-left: 4px solid #FFD700; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);">
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">المستوى الذهبي</div>
+                                    <div style="font-size: 0.9rem; color: #ca8a04;">إيداع 1000+ دولار</div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #FFD700;">+200%</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <div style="color: #64748b; font-size: 0.9rem;">مثال: إيداع 1000 دولار = 3000 دولار في حسابك!</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Deposits -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">💸 إيداعات حديثة</h3>
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">محمد من السعودية</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">منذ 5 دقائق</div>
+                                </div>
+                                <div style="color: #10B981; font-weight: bold;">$500 (+$250)</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #eff6ff; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #1e40af;">فاطمة من الإمارات</div>
+                                    <div style="font-size: 0.8rem; color: #2563eb;">منذ 12 دقيقة</div>
+                                </div>
+                                <div style="color: #3b82f6; font-weight: bold;">$1000 (+$2000)</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fefce8; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">علي من قطر</div>
+                                    <div style="font-size: 0.8rem; color: #ca8a04;">منذ 18 دقيقة</div>
+                                </div>
+                                <div style="color: #eab308; font-weight: bold;">$250 (+$125)</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #fdf2f8; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #be185d;">سارة من الكويت</div>
+                                    <div style="font-size: 0.8rem; color: #db2777;">منذ 25 دقيقة</div>
+                                </div>
+                                <div style="color: #ec4899; font-weight: bold;">$750 (+$750)</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f0fdf4; border-radius: 8px;">
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">خالد من البحرين</div>
+                                    <div style="font-size: 0.8rem; color: #16a34a;">منذ 32 دقيقة</div>
+                                </div>
+                                <div style="color: #10B981; font-weight: bold;">$2000 (+$4000)</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                            يتم تحديث القائمة كل دقيقة
+                        </div>
+                    </div>
+
+                    <!-- Why Deposit -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">🚀 لماذا الإيداع؟</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f0fdf4; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">💰</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">مضاعفة الأرباح</div>
+                                    <div style="font-size: 0.9rem; color: #16a34a;">كلما زاد رصيدك، زادت المهام المتاحة والأرباح</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #eff6ff; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">🎯</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #1e40af;">مهام حصرية</div>
+                                    <div style="font-size: 0.9rem; color: #2563eb;">الوصول لمهام عالية القيمة للأعضاء المميزين</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fefce8; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">⚡</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">سحب أسرع</div>
+                                    <div style="font-size: 0.9rem; color: #ca8a04;">أولوية في معالجة طلبات السحب</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fdf2f8; border-radius: 10px;">
+                                <span style="font-size: 1.5rem;">🏆</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #be185d;">مستوى VIP</div>
+                                    <div style="font-size: 0.9rem; color: #db2777;">دعم فني مخصص ومكافآت شهرية</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms Notice -->
+            <div style="background: #f8fafc; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 15px; margin-top: 3rem;">
+                <h4 style="color: #1E3A8A; margin-bottom: 1rem;">📋 شروط وأحكام الإيداع</h4>
+                <div style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">
+                    <ul style="margin: 0; padding-right: 1rem;">
+                        <li>الحد الأدنى للإيداع 10 دولار أمريكي</li>
+                        <li>تتم معالجة الإيداعات خلال 24 ساعة كحد أقصى</li>
+                        <li>المكافآت تُضاف تلقائياً عند تأكيد الإيداع</li>
+                        <li>جميع المعاملات محمية بتشفير SSL 256-bit</li>
+                        <li>يمكن إلغاء الإيداع خلال ساعة من الطلب</li>
+                        <li>رسوم المعالجة: 0% (مجاناً تماماً)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GoldenEarn. جميع الحقوق محفوظة. | <a href="#" style="color: #FFD700;">الشروط والأحكام</a> | <a href="#" style="color: #FFD700;">سياسة الخصوصية</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function calculateBonus() {
+            const amount = parseFloat(document.getElementById('depositAmount').value) || 0;
+            const calculator = document.getElementById('bonusCalculator');
+            
+            if (amount >= 10) {
+                calculator.style.display = 'block';
+                
+                let bonusPercentage = 0;
+                if (amount >= 1000) bonusPercentage = 200;
+                else if (amount >= 500) bonusPercentage = 100;
+                else if (amount >= 100) bonusPercentage = 50;
+                
+                const bonusAmount = amount * (bonusPercentage / 100);
+                const currentBalance = 1247.85;
+                const totalAmount = currentBalance + amount + bonusAmount;
+                
+                document.getElementById('depositAmountDisplay').textContent = '$' + amount.toFixed(2);
+                document.getElementById('bonusAmountDisplay').textContent = '$' + bonusAmount.toFixed(2);
+                document.getElementById('totalAmountDisplay').textContent = '$' + totalAmount.toFixed(2);
+            } else {
+                calculator.style.display = 'none';
+            }
+        }
+
+        // عداد تنازلي وهمي للعرض
+        function updateDepositCountdown() {
+            const countdownElement = document.getElementById('depositCountdown');
+            if (countdownElement) {
+                let hours = Math.floor(Math.random() * 24);
+                let minutes = Math.floor(Math.random() * 60);
+                let seconds = Math.floor(Math.random() * 60);
+                
+                countdownElement.textContent = 
+                    String(hours).padStart(2, '0') + ':' +
+                    String(minutes).padStart(2, '0') + ':' +
+                    String(seconds).padStart(2, '0');
+            }
+        }
+        
+        setInterval(updateDepositCountdown, 1000);
+        updateDepositCountdown();
+
+        // تنسيق رقم البطاقة
+        document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        document.getElementById('mcCardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // تنسيق تاريخ الانتهاء
+        document.getElementById('expiryDate')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('mcExpiryDate')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
+

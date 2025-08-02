@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - GoldenEarn | احصل على مكافأة 50 دولار</title>
+    <meta name="description" content="أنشئ حسابك المجاني الآن واحصل على مكافأة ترحيبية 50 دولار فوراً. ابدأ الربح من الإنترنت خلال دقائق.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">GoldenEarn</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="support.html">الدعم الفني</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary">لديك حساب؟ سجل دخولك</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="dashboard">
+        <div class="dashboard-container">
+            <!-- Welcome Banner -->
+            <div style="background: linear-gradient(135deg, #10B981, #059669); color: white; padding: 2rem; border-radius: 15px; text-align: center; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">🎉 مرحباً بك في GoldenEarn!</h1>
+                <p style="font-size: 1.3rem; margin-bottom: 1rem;">أنشئ حسابك المجاني الآن واحصل على مكافأة ترحيبية فورية</p>
+                <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; display: inline-block;">
+                    <div style="font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem;">$50</div>
+                    <div style="font-size: 1.1rem;">مكافأة ترحيبية مجانية</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Registration Form -->
+                <div class="form-container">
+                    <h2 style="text-align: center; color: #1E3A8A; margin-bottom: 1.5rem;">📝 إنشاء حساب جديد</h2>
+                    
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName">الاسم الكامل *</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+966xxxxxxxxx">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">الدولة *</label>
+                            <select id="country" name="country" required>
+                                <option value="">اختر دولتك</option>
+                                <option value="SA">السعودية</option>
+                                <option value="AE">الإمارات</option>
+                                <option value="EG">مصر</option>
+                                <option value="KW">الكويت</option>
+                                <option value="QA">قطر</option>
+                                <option value="BH">البحرين</option>
+                                <option value="OM">عمان</option>
+                                <option value="JO">الأردن</option>
+                                <option value="LB">لبنان</option>
+                                <option value="IQ">العراق</option>
+                                <option value="MA">المغرب</option>
+                                <option value="TN">تونس</option>
+                                <option value="DZ">الجزائر</option>
+                                <option value="LY">ليبيا</option>
+                                <option value="SD">السودان</option>
+                                <option value="YE">اليمن</option>
+                                <option value="SY">سوريا</option>
+                                <option value="PS">فلسطين</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">كلمة المرور *</label>
+                            <input type="password" id="password" name="password" required placeholder="أدخل كلمة مرور قوية">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور *</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="أعد إدخال كلمة المرور">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referralCode">كود الإحالة (اختياري)</label>
+                            <input type="text" id="referralCode" name="referralCode" placeholder="أدخل كود الإحالة للحصول على مكافأة إضافية">
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" required>
+                                <span>أوافق على <a href="#" style="color: #10B981;">الشروط والأحكام</a> و <a href="#" style="color: #10B981;">سياسة الخصوصية</a></span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox">
+                                <span>أريد استلام العروض الخاصة والتحديثات عبر البريد الإلكتروني</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1rem;" data-original-text="🚀 إنشاء الحساب والحصول على 50 دولار">
+                            🚀 إنشاء الحساب والحصول على 50 دولار
+                        </button>
+                    </form>
+
+                    <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+                        <p>لديك حساب بالفعل؟ <a href="login.html" style="color: #10B981; font-weight: bold;">سجل دخولك هنا</a></p>
+                    </div>
+                </div>
+
+                <!-- Benefits Sidebar -->
+                <div>
+                    <!-- Live Stats -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem; text-align: center;">📊 إحصائيات مباشرة</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; color: #10B981;">847,392</div>
+                                <div style="color: #64748b;">مستخدم نشط</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; color: #10B981;">$12,847,293</div>
+                                <div style="color: #64748b;">إجمالي الأرباح المدفوعة</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; color: #10B981;">23,847</div>
+                                <div style="color: #64748b;">مهمة مكتملة اليوم</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Benefits List -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">✨ مميزات الانضمام</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f0fdf4; border-radius: 10px; border-left: 4px solid #10B981;">
+                                <span style="font-size: 1.5rem;">💰</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #065f46;">مكافأة ترحيبية 50 دولار</div>
+                                    <div style="font-size: 0.9rem; color: #16a34a;">تُضاف فوراً لحسابك</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #eff6ff; border-radius: 10px; border-left: 4px solid #3b82f6;">
+                                <span style="font-size: 1.5rem;">⚡</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #1e40af;">بدء فوري</div>
+                                    <div style="font-size: 0.9rem; color: #2563eb;">ابدأ الربح خلال دقائق</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fefce8; border-radius: 10px; border-left: 4px solid #eab308;">
+                                <span style="font-size: 1.5rem;">🎯</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #a16207;">مهام يومية متنوعة</div>
+                                    <div style="font-size: 0.9rem; color: #ca8a04;">استبيانات وإعلانات ومهام</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fdf2f8; border-radius: 10px; border-left: 4px solid #ec4899;">
+                                <span style="font-size: 1.5rem;">🏆</span>
+                                <div>
+                                    <div style="font-weight: bold; color: #be185d;">مدفوعات سريعة</div>
+                                    <div style="font-size: 0.9rem; color: #db2777;">خلال 24 ساعة مضمونة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Earnings -->
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        <h3 style="color: #1E3A8A; margin-bottom: 1.5rem;">💸 أرباح حديثة</h3>
+                        <div style="display: grid; gap: 0.75rem; font-size: 0.9rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                                <span>أحمد من مصر</span>
+                                <span style="color: #10B981; font-weight: bold;">+$45.50</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                                <span>فاطمة من الإمارات</span>
+                                <span style="color: #10B981; font-weight: bold;">+$32.25</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                                <span>محمد من السعودية</span>
+                                <span style="color: #10B981; font-weight: bold;">+$67.75</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                                <span>سارة من الكويت</span>
+                                <span style="color: #10B981; font-weight: bold;">+$28.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 8px;">
+                                <span>علي من قطر</span>
+                                <span style="color: #10B981; font-weight: bold;">+$55.25</span>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                            يتم تحديث القائمة كل دقيقة
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div style="background: linear-gradient(135deg, #1E3A8A, #3730a3); color: white; padding: 2rem; border-radius: 15px; margin-top: 3rem; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">🔒 أمان وحماية متقدمة</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+                        <div style="font-weight: bold;">تشفير SSL 256-bit</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">حماية عسكرية للبيانات</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏛️</div>
+                        <div style="font-weight: bold;">مرخص ومنظم</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">هيئة الأوراق المالية</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💎</div>
+                        <div style="font-weight: bold;">تأمين الودائع</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">حتى 100,000 دولار</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+                        <div style="font-weight: bold;">دعم عربي 24/7</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">فريق متخصص</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 GoldenEarn. جميع الحقوق محفوظة. | <a href="#" style="color: #FFD700;">الشروط والأحكام</a> | <a href="#" style="color: #FFD700;">سياسة الخصوصية</a></p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">مرخص من قبل هيئة الأوراق المالية الدولية | رقم الترخيص: FSA-2024-GE-001</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // تحديث الأرباح الحديثة كل 30 ثانية
+        function updateRecentEarnings() {
+            const earnings = [
+                { name: "أحمد من مصر", amount: Math.floor(Math.random() * 50) + 20 },
+                { name: "فاطمة من الإمارات", amount: Math.floor(Math.random() * 40) + 25 },
+                { name: "محمد من السعودية", amount: Math.floor(Math.random() * 60) + 30 },
+                { name: "سارة من الكويت", amount: Math.floor(Math.random() * 35) + 20 },
+                { name: "علي من قطر", amount: Math.floor(Math.random() * 45) + 35 }
+            ];
+            
+            // تحديث القيم بشكل عشوائي
+            earnings.forEach((earning, index) => {
+                const elements = document.querySelectorAll('.recent-earnings .earning-amount');
+                if (elements[index]) {
+                    elements[index].textContent = `+$${earning.amount}.${Math.floor(Math.random() * 100).toString().padStart(2, '0')}`;
+                }
+            });
+        }
+        
+        setInterval(updateRecentEarnings, 30000);
+    </script>
+</body>
+</html>
+
